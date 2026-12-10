@@ -1,0 +1,35 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+target/
+*.class
+
+# ---------- 本地配置与密钥 ----------
+application-local.yml
+application-local.yaml
+application-local.properties
+*.local.yml
+.env
+.env.local
+
+# ---------- 论文与个人文档（不进库） ----------
+doc/
+*.docx
+*.pdf
+*.pptx
+*.doc
+!README.md
+!LICENSE
+
+# ---------- IDE / 系统 ----------
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---------- 运行日志 / 临时文件 ----------
+*.log
+logs/
+*.tmp
+*.bak

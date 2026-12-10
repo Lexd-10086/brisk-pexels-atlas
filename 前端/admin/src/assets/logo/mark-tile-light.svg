@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>夜海 · ImgHub</title>
+  <!-- 深海底上飘着九颗发光的小点，眠眠蜷在下面睡着 -->
+  <rect width="512" height="512" rx="116" fill="#FFFFFF"/>
+  <g fill="#0E141B">
+    <circle cx="164" cy="106" r="9" opacity=".95"/>
+    <circle cx="262" cy="78" r="6" opacity=".5"/>
+    <circle cx="352" cy="112" r="7.5" opacity=".78"/>
+    <circle cx="416" cy="82" r="5" opacity=".32"/>
+    <circle cx="112" cy="188" r="6" opacity=".34"/>
+    <circle cx="424" cy="176" r="6" opacity=".46"/>
+  </g>
+  <path d="M120 344 C 120 282, 168 246, 228 250 C 288 254, 326 292, 330 338 C 334 386, 288 416, 228 414 C 168 412, 120 400, 120 344 Z" fill="#0E141B"/>
+  <path d="M330 338 C 362 318, 392 288, 412 286 C 402 310, 402 348, 414 376 C 392 380, 356 356, 330 342 Z" fill="#0E141B"/>
+  <path d="M186 326 C 199 338, 221 338, 234 326" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/>
+</svg>

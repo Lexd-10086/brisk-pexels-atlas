@@ -1,0 +1,79 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: imghub-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?请在 .env 中设置 DB_PASSWORD}
+      MYSQL_DATABASE: img_hub
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次启动时自动建表并写入初始数据（含 9 个分类，管理员 somni / admin123）
+      - ./数据库/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:?请在 .env 中设置 DB_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "3306:3306"
+
+  redis:
+    image: redis:7-alpine
+    container_name: imghub-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./后端
+    container_name: imghub-backend
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/img_hub?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:?请在 .env 中设置 DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:?请先在 .env 里设置至少 32 位的 JWT_SECRET}
+      APP_KEY_SECRET: ${APP_KEY_SECRET:?请先在 .env 里设置 APP_KEY_SECRET}
+      PEXELS_SECRET_KEY: ${PEXELS_SECRET_KEY:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:3001}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./前端
+      args:
+        VITE_API_BASE: /api
+    container_name: imghub-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+  admin:
+    build:
+      context: ./前端/admin
+      args:
+        VITE_API_BASE: /api
+    container_name: imghub-admin
+    depends_on:
+      - backend
+    ports:
+      - "3001:80"
+
+volumes:
+  mysql-data:
+  redis-data:

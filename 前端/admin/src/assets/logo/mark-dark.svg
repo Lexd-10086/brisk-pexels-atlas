@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>环眠 · ImgHub</title>
+  <!-- 鲸身卷成一圈，右上角留口，尾鳍收口 -->
+  <path d="M356 168 C 300 116, 196 124, 152 196 C 110 266, 128 356, 196 392 C 250 420, 316 404, 348 360"
+        stroke="#111111" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M356 168 C 392 132, 440 128, 462 156 C 436 168, 428 206, 404 224 C 384 238, 364 214, 356 168 Z"
+        fill="#111111"/>
+  <circle cx="188" cy="262" r="15" fill="#111111"/>
+</svg>
