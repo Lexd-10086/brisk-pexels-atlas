@@ -125,15 +125,25 @@ function onLogoClick() {
   registerLogoClick()
 }
 
-/** 等暗号期间敲键盘，凑出管理员用户名就放出今天的密钥 */
+/** 等暗号期间敲键盘：只要按顺序先后出现用户名的每个字符就算命中（模糊匹配） */
+const TYPED_KEEP = 30
 let typed = ''
 let typedTimer = null
+/** 判断 code 是不是 typed 的子序列，例如 s..o..m..n..i */
+function containsInOrder(text, code) {
+  let i = 0
+  for (const ch of text) {
+    if (ch === code[i]) i += 1
+    if (i === code.length) return true
+  }
+  return false
+}
 function onSecretKeydown(e) {
   if (!isArmed() || e.key.length !== 1) return
-  typed = (typed + e.key.toLowerCase()).slice(-ADMIN_USERNAME.length)
+  typed = (typed + e.key.toLowerCase()).slice(-TYPED_KEEP)
   clearTimeout(typedTimer)
   typedTimer = setTimeout(() => { typed = '' }, 3000)
-  if (typed === ADMIN_USERNAME) {
+  if (containsInOrder(typed, ADMIN_USERNAME)) {
     typed = ''
     openSecretDialog()
   }
