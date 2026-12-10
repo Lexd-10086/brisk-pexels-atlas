@@ -58,8 +58,7 @@ img/
 │       ├── util/         # JWT、每日密钥、Pexels 客户端
 │       └── task/         # 每日 2 点的定时同步
 ├── 数据库/
-│   ├── init.sql          # 建库建表 + 9 个分类 + 默认管理员
-│   └── backup/           # 本地备份（已 gitignore）
+│   └── init.sql          # 建库建表 + 9 个分类 + 默认管理员
 ├── assets/               # README 截图
 ├── docker-compose.yml
 └── .github/workflows/ci.yml
