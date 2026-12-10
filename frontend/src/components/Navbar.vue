@@ -142,7 +142,7 @@ function onSecretKeydown(e) {
   if (!isArmed() || e.key.length !== 1) return
   typed = (typed + e.key.toLowerCase()).slice(-TYPED_KEEP)
   clearTimeout(typedTimer)
-  typedTimer = setTimeout(() => { typed = '' }, 3000)
+  typedTimer = setTimeout(() => { typed = '' }, 10000)
   if (containsInOrder(typed, ADMIN_USERNAME)) {
     typed = ''
     openSecretDialog()
