@@ -4,6 +4,9 @@ import { getTodayKey } from '../api/accessKey'
 /** 后台地址：默认本机 3001，构建时可用 VITE_ADMIN_URL 覆盖 */
 export const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || 'http://localhost:3001'
 
+/** 暗号＝管理员用户名：点满 10 次 logo 后，键盘敲出它才弹出当天密钥 */
+export const ADMIN_USERNAME = 'somni'
+
 /** 密钥弹窗的状态。放在模块级，组件重新挂载也不会丢。 */
 export const secretDialog = reactive({
   visible: false,

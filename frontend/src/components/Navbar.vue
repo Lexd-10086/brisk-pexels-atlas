@@ -62,7 +62,7 @@ import { getCategories } from '../api/categories'
 import markTile from '../assets/logo/mark-tile.svg'
 import { getMe } from '../api/user'
 import { verifyKey } from '../api/accessKey'
-import { registerLogoClick, isArmed, openSecretDialog, enterAdminWithKey, logoState } from '../utils/secret'
+import { registerLogoClick, isArmed, openSecretDialog, enterAdminWithKey, logoState, ADMIN_USERNAME } from '../utils/secret'
 import {
   currentUser,
   isLoggedIn,
@@ -125,15 +125,15 @@ function onLogoClick() {
   registerLogoClick()
 }
 
-/** 等暗号期间敲键盘，凑出 "admin" 就放出今天的密钥 */
+/** 等暗号期间敲键盘，凑出管理员用户名就放出今天的密钥 */
 let typed = ''
 let typedTimer = null
 function onSecretKeydown(e) {
   if (!isArmed() || e.key.length !== 1) return
-  typed = (typed + e.key.toLowerCase()).slice(-10)
+  typed = (typed + e.key.toLowerCase()).slice(-ADMIN_USERNAME.length)
   clearTimeout(typedTimer)
   typedTimer = setTimeout(() => { typed = '' }, 3000)
-  if (typed.endsWith('admin')) {
+  if (typed === ADMIN_USERNAME) {
     typed = ''
     openSecretDialog()
   }
