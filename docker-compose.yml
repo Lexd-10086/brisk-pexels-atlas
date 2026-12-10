@@ -10,7 +10,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
       # 首次启动时自动建表并写入初始数据（含 9 个分类，管理员 somni / admin123）
-      - ./数据库/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:?请在 .env 中设置 DB_PASSWORD}"]
       interval: 5s
@@ -32,7 +32,7 @@ services:
       retries: 20
 
   backend:
-    build: ./后端
+    build: ./backend
     container_name: imghub-backend
     environment:
       DB_URL: jdbc:mysql://mysql:3306/img_hub?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
@@ -54,7 +54,7 @@ services:
 
   frontend:
     build:
-      context: ./前端
+      context: ./frontend
       args:
         VITE_API_BASE: /api
     container_name: imghub-frontend
@@ -65,7 +65,7 @@ services:
 
   admin:
     build:
-      context: ./前端/admin
+      context: ./frontend/admin
       args:
         VITE_API_BASE: /api
     container_name: imghub-admin

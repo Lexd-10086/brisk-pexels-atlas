@@ -46,9 +46,9 @@
 
 ```
 img/
-├── 前端/                 # 前台 Vue 应用（默认 3000）
+├── frontend/             # 前台 Vue 应用（默认 3000）
 │   └── admin/            # 后台 Vue 应用（默认 3001）
-├── 后端/                 # Spring Boot 服务（默认 8080）
+├── backend/              # Spring Boot 服务（默认 8080）
 │   └── src/main/java/com/imghub/
 │       ├── controller/   # 接口层：Image / Category / Admin / User / Sync / AccessKey
 │       ├── service/      # 业务层，缓存读写都在这里
@@ -57,7 +57,7 @@ img/
 │       ├── config/       # 安全、跨域、Swagger
 │       ├── util/         # JWT、每日密钥、Pexels 客户端
 │       └── task/         # 每日 2 点的定时同步
-├── 数据库/
+├── database/
 │   └── init.sql          # 建库建表 + 9 个分类 + 默认管理员
 ├── assets/               # README 截图
 ├── docker-compose.yml
@@ -71,7 +71,7 @@ img/
 JDK 17、Maven 3.8+、Node.js 18+、MySQL 8.0、Redis 6+。
 
 ```bash
-mysql -uroot -p < 数据库/init.sql
+mysql -uroot -p < database/init.sql
 ```
 
 `init.sql` 会建库 `img_hub`、5 张表、9 个分类，并写入默认管理员 **somni / admin123**
@@ -82,7 +82,7 @@ mysql -uroot -p < 数据库/init.sql
 敏感配置不写进代码。复制示例文件后填入自己的值：
 
 ```bash
-cd 后端
+cd backend
 cp application-local.example.yml application-local.yml
 ```
 
@@ -117,20 +117,20 @@ pexels:
 
 ```bash
 # 后端
-cd 后端 && mvn spring-boot:run
+cd backend && mvn spring-boot:run
 
 # 前台（另开一个终端）
-cd 前端 && npm install && npm run dev
+cd frontend && npm install && npm run dev
 
 # 后台
-cd 前端/admin && npm install && npm run dev
+cd frontend/admin && npm install && npm run dev
 ```
 
 打开 <http://localhost:3000>，后台在 <http://localhost:3001>。
 接口文档：<http://localhost:8080/swagger-ui.html>。
 
 前端的接口地址默认是 `http://localhost:8080/api`，部署时用 `VITE_API_BASE` 覆盖
-（见 `前端/.env.example`）。
+（见 `frontend/.env.example`）。
 
 ## 接口速览
 
@@ -170,12 +170,12 @@ docker compose up -d --build
 ```
 
 启动后前台 <http://localhost:3000>、后台 <http://localhost:3001>、后端 <http://localhost:8080>。
-MySQL 容器首次启动会自动执行 `数据库/init.sql`。
+MySQL 容器首次启动会自动执行 `database/init.sql`。
 
 ## 测试与 CI
 
 ```bash
-cd 后端 && mvn test
+cd backend && mvn test
 ```
 
 单元测试覆盖 JWT 签发/校验/篡改拒绝、每日密钥的生成规则与有效期。
